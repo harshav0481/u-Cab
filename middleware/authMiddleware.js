@@ -4,6 +4,7 @@
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 const Driver = require('../models/Driver');
+const env = require('../config/env');
 const { sendError } = require('../utils/apiResponse');
 
 /**
@@ -26,7 +27,7 @@ const protect = async (req, res, next) => {
     }
 
     // Verify token
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const decoded = jwt.verify(token, env.JWT_SECRET);
 
     let account;
     if (decoded.role === 'driver') {

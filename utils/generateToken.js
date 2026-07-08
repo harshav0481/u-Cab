@@ -2,6 +2,7 @@
 // Generates a signed JWT token containing user id and role
 
 const jwt = require('jsonwebtoken');
+const env = require('../config/env');
 
 /**
  * @param {String} id - Mongo document _id
@@ -9,8 +10,8 @@ const jwt = require('jsonwebtoken');
  * @returns {String} signed JWT
  */
 const generateToken = (id, role) => {
-  return jwt.sign({ id, role }, process.env.JWT_SECRET, {
-    expiresIn: process.env.JWT_EXPIRES_IN || '7d',
+  return jwt.sign({ id, role }, env.JWT_SECRET, {
+    expiresIn: env.JWT_EXPIRES_IN || '7d',
   });
 };
 

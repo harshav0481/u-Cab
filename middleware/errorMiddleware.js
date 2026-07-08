@@ -14,6 +14,8 @@ const notFound = (req, res, next) => {
  * Generic error handler - formats all errors consistently.
  * Handles common Mongoose errors (CastError, duplicate key, ValidationError)
  */
+const env = require('../config/env');
+
 const errorHandler = (err, req, res, next) => {
   let statusCode = res.statusCode === 200 ? 500 : res.statusCode;
   let message = err.message || 'Internal Server Error';
@@ -42,7 +44,7 @@ const errorHandler = (err, req, res, next) => {
   res.status(statusCode).json({
     success: false,
     message,
-    stack: process.env.NODE_ENV === 'production' ? undefined : err.stack,
+    stack: env.isProduction ? undefined : err.stack,
   });
 };
 

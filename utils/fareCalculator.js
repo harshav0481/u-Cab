@@ -1,6 +1,8 @@
 // utils/fareCalculator.js
 // Utility to estimate ride fare based on distance, duration and vehicle type
 
+const env = require('../config/env');
+
 const VEHICLE_MULTIPLIER = {
   mini: 1,
   sedan: 1.3,
@@ -16,9 +18,9 @@ const VEHICLE_MULTIPLIER = {
  * @returns {Number} estimated fare rounded to 2 decimals
  */
 const calculateFare = (distanceInKm, durationInMin = 0, vehicleType = 'mini') => {
-  const baseFare = Number(process.env.BASE_FARE) || 50;
-  const perKmRate = Number(process.env.PER_KM_RATE) || 12;
-  const perMinRate = Number(process.env.PER_MIN_RATE) || 2;
+  const baseFare = Number(env.BASE_FARE) || 50;
+  const perKmRate = Number(env.PER_KM_RATE) || 12;
+  const perMinRate = Number(env.PER_MIN_RATE) || 2;
 
   const multiplier = VEHICLE_MULTIPLIER[vehicleType] || 1;
 
