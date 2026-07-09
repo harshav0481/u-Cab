@@ -1,5 +1,6 @@
-const resolvedApiUrl = import.meta.env.VITE_API_URL || '/api';
-export const API_BASE_URL = resolvedApiUrl.replace(/\/$/, '');
+const resolvedApiUrl = (import.meta.env.VITE_API_URL || '').trim();
+// Ensure a sane default in dev builds (proxy in vite will forward '/api')
+export const API_BASE_URL = (resolvedApiUrl && resolvedApiUrl !== '/') ? resolvedApiUrl.replace(/\/$/, '') : '/api';
 
 export const ROLES = {
   USER: 'user',

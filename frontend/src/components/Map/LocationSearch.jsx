@@ -31,6 +31,7 @@ const LocationSearch = ({ placeholder, onSelect, value = '', label }) => {
     }
     setLoading(true);
     try {
+      // External third-party geocoding API — keep full URL
       const response = await axios.get(
         `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(searchQuery)}&limit=5&countrycodes=in`
       );

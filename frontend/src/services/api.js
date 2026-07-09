@@ -4,19 +4,23 @@ import { getToken, clearAuth } from '../utils/storage';
 
 const api = axios.create({
   baseURL: API_BASE_URL,
+  withCredentials: true,
   headers: { 'Content-Type': 'application/json' },
 });
 
+// Attach auth token if available
 api.interceptors.request.use((config) => {
   const token = getToken();
-  if (token) config.headers.Authorization = `Bearer ${token}`;
+  if (token) config.headers = { ...config.headers, Authorization: `Bearer ${token}` };
   return config;
 });
 
+// Global response handling
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response?.status === 401) {
+    const status = error?.response?.status;
+    if (status === 401) {
       clearAuth();
       if (!window.location.pathname.includes('/login')) {
         window.location.href = '/login';
@@ -27,6 +31,6 @@ api.interceptors.response.use(
 );
 
 export const getErrorMessage = (error) =>
-  error.response?.data?.message || error.message || 'Something went wrong';
+  error?.response?.data?.message || error?.message || 'Something went wrong';
 
 export default api;
